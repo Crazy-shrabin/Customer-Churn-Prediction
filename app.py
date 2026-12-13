@@ -144,4 +144,58 @@ st.subheader("Customer Information")
 st.dataframe(customer_data)
 
 if st.button("Predict Churn"):
-    st.info("Generating customer churn prediction...")
+    prediction = final_pipeline.predict(customer_data)
+
+    if prediction[0] == 1:
+        st.error("Customer is likely to churn.")
+    else:
+        st.success("Customer is likely to stay.")
+
+    if hasattr(final_pipeline, 'predict_proba'):
+        probability = final_pipeline.predict_proba(customer_data)[0][1]
+        st.metric("Estimated Churn Probability", f"{probability * 100:.2f}%")
+        st.progress(float(probability))
+
+    st.subheader("Customer Retention Recommendations")
+
+    if prediction[0] == 1:
+
+        if contract == "Month-to-month":
+            st.write("- Offer discounts on long-term contracts.")
+
+        if monthly_charges > 70:
+            st.write("- Offer a more affordable subscription plan.")
+
+        if tenure < 12:
+            st.write("- Provide welcome offers and loyalty rewards.")
+
+        if tech_support == "No":
+            st.write("- Offer free technical support for a limited period.")
+
+        if online_security == "No":
+            st.write("- Offer a discounted online security package.")
+
+        if payment_method == "Electronic check":
+            st.write("- Encourage automatic payment methods.")
+
+        st.write("- Contact the customer to understand their concerns.")
+
+    else:
+        st.write("- Maintain consistent service quality.")
+        st.write("- Provide loyalty rewards and personalized offers.")
+
+customer_data['tenure_group'] = pd.cut(
+    customer_data['tenure'],
+    bins=[-1, 12, 24, 48, 72],
+    labels=['0-12', '13-24', '25-48', '49-72']
+)
+
+service_cols = [
+    'phone_service', 'multiple_lines', 'online_security',
+    'online_backup', 'device_protection', 'tech_support',
+    'streaming_TV', 'streaming_movies'
+]
+
+customer_data['total_services'] = (customer_data[service_cols] == 'Yes').sum(axis=1)
+
+customer_data = customer_data[final_pipeline.feature_names_in_]
