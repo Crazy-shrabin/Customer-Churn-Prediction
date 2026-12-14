@@ -176,10 +176,10 @@ Future improvements:
 Author: 
 Bibek Parajuli
     project planning & architecture
-    logical thinking and problem sholving
+    logical thinking and problem solving
     executing and implementation
     data processing and analyzing
     model experimenting and decision making
     testing and project development
 
-Chatgpt: the SUPERMAN syntax writing.
+Chatgpt: syntax writer.
