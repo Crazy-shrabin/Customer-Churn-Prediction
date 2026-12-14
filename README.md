@@ -1,3 +1,5 @@
+python 3.14.10
+
 Customer Churn Prediction:
 A machine learning project to predict whether a telecommunications customer is likely to churn or stay. The
 project includes data cleaning, exploratory data analysis, feature engineering, model selection and
